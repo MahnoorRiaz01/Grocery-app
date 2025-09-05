@@ -5,9 +5,9 @@ import authSeller from '../middlewares/authSeller.js';
 
 const orderRouter = express.Router();
 
-orderRouter.post('cod', authUser, PlaceOrderCOD)
+orderRouter.post('/cod', authUser, PlaceOrderCOD)
 orderRouter.get('/user', authUser, getUserOrders)
 orderRouter.get('/seller', authSeller, getAllOrders)
-orderRouter.post('stripe', authUser, PlaceOrderStripe)
+orderRouter.post('/stripe', authUser, PlaceOrderStripe)
 
 export default orderRouter;

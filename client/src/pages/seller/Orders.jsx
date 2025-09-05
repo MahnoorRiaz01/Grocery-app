@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useAppContext } from "../../context/AppContext";
 import { assets, dummyOrders } from "../../assets/greencart_assets/assets";
-
+import toast from "react-hot-toast";
 const Orders = () => {
   const { currency, axios } = useAppContext();
   const [orders, setOrders] = useState([]);
 
   const fetchOrders = async () => {
     try {
-      const { data } = await axios.get('/api/order/seller');
+      const { data } = await axios.get('/api/orders/seller');
       if (data.success) {
         setOrders(data.orders)
       } else {

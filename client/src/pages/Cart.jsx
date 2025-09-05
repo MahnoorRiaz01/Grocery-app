@@ -55,7 +55,7 @@ const Cart = () => {
 
         // Place Order with COD
         if (paymentOption === "COD") {
-          const { data } = await axios.post('/api/order/cod', {
+          const { data } = await axios.post('/api/orders/cod', {
             userId: user._id,
             items: cartArray.map(item =>({product: item._id, quantity: item.quantity})), 
             address: selectedAddresses._id
@@ -69,7 +69,7 @@ const Cart = () => {
           }
         }else{
           // Place Order with Stripe
-          const { data } = await axios.post('/api/order/stripe', {
+          const { data } = await axios.post('/api/orders/stripe', {
             userId: user._id,
             items: cartArray.map(item =>({product: item._id, quantity: item.quantity})), 
             address: selectedAddresses._id
@@ -132,7 +132,8 @@ const Cart = () => {
                   </p>
                   <div className="flex items-center">
                     <p>Qty:</p>
-                    <select onChange={e => updateCartItem(product._id, Number(e.target.value))} value={cartItems[product._id]}  className="outline-none">
+                    <select onClick={(e)=> e.stopPropagation()}
+                     onChange={e => updateCartItem(product._id, Number(e.target.value))} value={cartItems[product._id]}  className="outline-none">
                       {Array(cartItems[product._id] > 9 ? cartItems[product._id] : 9)
                         .fill("")
                         .map((_, index) => (
@@ -177,7 +178,7 @@ const Cart = () => {
             {showAddress && (
               <div className="absolute top-12 py-1 bg-white border border-gray-300 text-sm w-full">
                 { addresses.map((address, index)=>(
-                    <p
+                    <p key={index}
                   onClick={() => {setSelectedAddresses(address); setShowAddress(false)}}
                   className="text-gray-500 p-2 hover:bg-gray-100"
                 >

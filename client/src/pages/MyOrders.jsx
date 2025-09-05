@@ -8,9 +8,11 @@ const MyOrders = () => {
 
   const fetchMyOrders = async () => {
    try {
-    const { data } = await axios.get('/api/order/user')
+    const { data } = await axios.get('/api/orders/user', {withCredentials: true});
     if (data.success) {
-      setMyOrders(data.orders)
+      setMyOrders(data.orders);
+    }else{
+      console.warn("Orders fetch failed", data.message)
     }
    } catch (error) {
     console.log(error);
@@ -21,7 +23,7 @@ const MyOrders = () => {
     if(user){
     fetchMyOrders();
     }
-  }, []);
+  }, [user]);
 
   return (
     <div className="mt-16 pb-16">
