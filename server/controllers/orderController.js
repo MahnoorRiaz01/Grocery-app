@@ -317,6 +317,7 @@ export const stripeWebhooks = async (req, res) => {
 
       if (sessions.data.length > 0) {
         const { orderId, userId } = sessions.data[0].metadata;
+               console.log("Order marked as paid:", orderId);
 
         await Order.findByIdAndUpdate(orderId, {
           isPaid: true,
